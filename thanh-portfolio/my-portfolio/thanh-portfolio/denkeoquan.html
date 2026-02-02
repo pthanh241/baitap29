@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đèn Kéo Quân - Thẻ Xoay Vòng</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        height: 100vh;
+        background: #0f0c29;
+        background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .back-to-portfolio {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 100;
+      }
+
+      .back-to-portfolio a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.2rem;
+        background: rgba(255, 255, 255, 0.12);
+        padding: 10px 18px;
+        border-radius: 12px;
+        backdrop-filter: blur(6px);
+        transition: all 0.3s;
+      }
+
+      .back-to-portfolio a:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      .scene {
+        perspective: 1400px;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .cards-container {
+        position: relative;
+        width: 900px;
+        height: 900px;
+        transform-style: preserve-3d;
+        animation: rotate 50s infinite linear;
+      }
+
+      .card {
+        position: absolute;
+        width: 260px;
+        height: 360px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) rotateY(calc(var(--i) * 60deg))
+          translateZ(380px);
+        transform-style: preserve-3d;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.8),
+          0 0 40px rgba(255, 200, 80, 0.25);
+        border: 2px solid rgba(255, 220, 100, 0.35);
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(4px);
+        transition: all 0.4s ease;
+      }
+
+      .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+
+      .card:hover {
+        transform: translate(-50%, -50%) rotateY(calc(var(--i) * 60deg))
+          translateZ(460px) scale(1.08);
+        box-shadow:
+          0 35px 80px rgba(0, 0, 0, 0.95),
+          0 0 60px rgba(255, 220, 100, 0.55);
+        z-index: 10;
+      }
+
+      .card:hover img {
+        transform: scale(1.08);
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotateY(0deg);
+        }
+        to {
+          transform: rotateY(360deg);
+        }
+      }
+
+      /* Tạm dừng khi hover toàn bộ vòng */
+      .cards-container:hover {
+        animation-play-state: paused;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="back-to-portfolio">
+      <a href="../index.html">← Quay về Portfolio</a>
+    </div>
+
+    <div class="scene">
+      <div class="cards-container">
+        <!-- Thẻ 1 -->
+        <div class="card" style="--i: 0">
+          <img
+            src="https://nihaoma-mandarin.com/wp-content/uploads/2025/08/phim-hoat-hinh-tieng-trung-la-gi.jpg"
+            alt="Card 1"
+          />
+        </div>
+
+        <!-- Thẻ 2 -->
+        <div class="card" style="--i: 1">
+          <img
+            src="https://statics.vincom.com.vn/xu-huong/hoat-hinh-trung-quoc/thieu-nien-ca-hanh.jpg"
+            alt="Card 2"
+          />
+        </div>
+
+        <!-- Thẻ 3 -->
+        <div class="card" style="--i: 2">
+          <img
+            src="https://bazaarvietnam.vn/wp-content/uploads/2021/08/top-phim-hoat-hinh-3d-trung-quoc-hay-nhat-dau-pha-thuong-khung-e1628784151474.jpg"
+            alt="Card 3"
+          />
+        </div>
+
+        <!-- Thẻ 4 -->
+        <div class="card" style="--i: 3">
+          <img
+            src="https://file.hstatic.net/1000152881/file/98a6b620453b5081174058ea5bb48d7a_eb82ff8d57564fe5af474437f51360fd_grande.jpg"
+            alt="Card 4"
+          />
+        </div>
+
+        <!-- Thẻ 5 -->
+        <div class="card" style="--i: 4">
+          <img
+            src="https://cdn-media.sforum.vn/storage/app/media/quynh/phim-conan-chieu-rap-12.jpg"
+            alt="Card 5"
+          />
+        </div>
+
+        <!-- Thẻ 6 -->
+        <div class="card" style="--i: 5">
+          <img
+            src="https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:format(webp):quality(75)/Thiet_ke_chua_co_ten_1_c868f3f76b.jpg"
+            alt="Card 6"
+          />
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
